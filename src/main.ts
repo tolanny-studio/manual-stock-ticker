@@ -1,5 +1,3 @@
-let currentTime = "";
-
 const company = {
   name: "QtechAI",
   symbol: "QTA",
@@ -24,7 +22,14 @@ if (companyPrice) companyPrice.textContent = `$${price.toFixed(2).toString()}`;
 if (priceTime) priceTime.textContent = date;
 
 const updateTime = () => {
-  currentTime = new Date().toLocaleTimeString("en-GB");
+  const currentTime = new Date().toLocaleTimeString("en-GB");
   if (priceTime) priceTime.textContent = currentTime;
 };
 setInterval(updateTime, 1000);
+
+const updatePrice = () => {
+  const currentPrice = Math.random() * 3;
+  if (currentPrice)
+    companyPrice.textContent = `$${currentPrice.toFixed(2).toString()}`;
+};
+setInterval(updatePrice,5000)
