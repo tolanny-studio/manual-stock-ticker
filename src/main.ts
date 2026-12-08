@@ -54,7 +54,7 @@ previousPrice = Number(company.price.toFixed(2));
 // Display the initial stock price with a blue ball.
 // The blue ball represents the starting price before comparison.
 if (companyPrice) {
-  companyPrice.textContent = `$${previousPrice.toFixed(2)} 🔵`;
+  companyPrice.textContent = `$${previousPrice.toFixed(2)}`;
 }
 
 // UPDATE TIME
