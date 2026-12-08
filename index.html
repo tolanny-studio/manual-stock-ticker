@@ -1,20 +1,21 @@
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
+    <!-- Makes the application responsive on mobile devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Track QtechAI stock prices in real time."
-    />
-    <link rel="stylesheet" href="/src/style.css" />
-    <title>QtechAI | Stock Ticker</title>
+
+    <!-- Browser tab title -->
+    <title>QtechAI | Stock Price Simulator</title>
+
+    <!-- Browser tab favicon -->
+    <link rel="icon" type="image/svg+xml" href="/qtechai-logo-white.svg" />
+    <link rel="stylesheet" href="/src/style.css">
   </head>
 
   <body>
     <main id="app">
-
       <!-- Header -->
       <header class="app-header">
         <div class="brand">
@@ -51,7 +52,6 @@
 
       <!-- Stock information -->
       <section class="stock-card">
-
         <div class="stock-card-header">
           <span class="section-label">CURRENT STOCK PRICE</span>
           <span class="live-indicator">
@@ -74,7 +74,6 @@
 
           <span class="currency-label">USD / QTA</span>
         </div>
-
       </section>
 
       <!-- Footer -->
@@ -82,7 +81,6 @@
         <p>© 2026 QtechAI. Stock market simulator.</p>
         <p>Data is randomly generated for demonstration purposes.</p>
       </footer>
-
     </main>
 
     <script type="module" src="/src/main.ts"></script>
