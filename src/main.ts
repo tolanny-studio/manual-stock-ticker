@@ -1,4 +1,13 @@
-const company = {
+interface Company {
+  name: string;
+  symbol: string;
+  price: number;
+  date: string;
+}
+
+let previousPrice: number | null = null;
+
+const company: Company = {
   name: "QtechAI",
   symbol: "QTA",
   price: Math.random() * 3,
@@ -6,6 +15,7 @@ const company = {
 };
 
 const { name, symbol, price, date } = company;
+previousPrice = Number(price.toFixed(2));
 
 const companyName =
   (document.getElementById("company_name_el") as HTMLHeadingElement) || null;
@@ -18,7 +28,8 @@ const priceTime =
 
 if (companyName) companyName.textContent = name;
 if (companySymbol) companySymbol.textContent = symbol;
-if (companyPrice) companyPrice.textContent = `$${price.toFixed(2).toString()}`;
+if (companyPrice)
+  companyPrice.textContent = `$${price.toFixed(2).toString()} 🔵`;
 if (priceTime) priceTime.textContent = date;
 
 const updateTime = () => {
@@ -28,8 +39,19 @@ const updateTime = () => {
 setInterval(updateTime, 1000);
 
 const updatePrice = () => {
-  const currentPrice = Math.random() * 3;
-  if (currentPrice)
-    companyPrice.textContent = `$${currentPrice.toFixed(2).toString()}`;
+  let priceStatus: string = "";
+  const currentPrice = Number((Math.random() * 3).toFixed(2));
+  // console.log(typeof currentPrice);
+
+  if (currentPrice === previousPrice) {
+    priceStatus = "🟡";
+  } else if (currentPrice > previousPrice) {
+    priceStatus = "🟢";
+  } else {
+    priceStatus = "🔴";
+  }
+
+  if (currentPrice && priceStatus)
+    companyPrice.textContent = `$${currentPrice} ${priceStatus}`;
 };
-setInterval(updatePrice,5000)
+setInterval(updatePrice, 5000);
