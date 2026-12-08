@@ -1,4 +1,3 @@
-
 // Defines the structure of a company object.
 // Every Company must have these four properties and their respective types.
 interface Company {
@@ -26,19 +25,19 @@ const company: Company = {
 // | null accounts for the possibility that an element doesn't exist.
 
 const companyName = document.getElementById(
-  "company_name_el"
+  "company_name_el",
 ) as HTMLHeadingElement | null;
 
 const companySymbol = document.getElementById(
-  "symbol_el"
+  "symbol_el",
 ) as HTMLParagraphElement | null;
 
 const companyPrice = document.getElementById(
-  "price_el"
+  "price_el",
 ) as HTMLParagraphElement | null;
 
 const priceTime = document.getElementById(
-  "date_el"
+  "date_el",
 ) as HTMLParagraphElement | null;
 
 // Display initial company information.
@@ -77,6 +76,7 @@ setInterval(updateTime, 1000);
 
 // Generates a new random stock price and compares it
 // with the previously stored price.
+
 const updatePrice = () => {
   // Generate a new random price and round it to two decimal places.
   const currentPrice = Number((Math.random() * 3).toFixed(2));
@@ -96,7 +96,17 @@ const updatePrice = () => {
 
   // Display the new price alongside its corresponding indicator.
   if (companyPrice) {
-    companyPrice.textContent = `$${currentPrice.toFixed(2)} ${priceStatus}`;
+    companyPrice.textContent = `$${currentPrice.toFixed(2)}`;
+
+    companyPrice.classList.remove("price-up", "price-down", "price-same");
+
+    if (currentPrice > previousPrice!) {
+      companyPrice.classList.add("price-up");
+    } else if (currentPrice < previousPrice!) {
+      companyPrice.classList.add("price-down");
+    } else {
+      companyPrice.classList.add("price-same");
+    }
   }
 
   // IMPORTANT:

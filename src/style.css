@@ -304,3 +304,15 @@ h1 {
     font-size: 1rem;
   }
 }
+
+.price-up {
+  color: #22c55e !important;
+}
+
+.price-down {
+  color: #ef4444 !important;
+}
+
+.price-same {
+  color: #eab308 !important;
+}
