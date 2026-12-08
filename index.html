@@ -1,30 +1,90 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Track QtechAI stock prices in real time."
+    />
     <link rel="stylesheet" href="/src/style.css" />
-    <title>manual-stock-ticker</title>
+    <title>QtechAI | Stock Ticker</title>
   </head>
+
   <body>
-    <div id="app">
-      <h3 id="company_name_el"></h3>
-      <p id="symbol_el"></p>
-      <p class="company-description">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi quam
-        necessitatibus blanditiis. Blanditiis repudiandae ut asperiores
-        aspernatur repellendus consequuntur alias amet, veniam nisi velit
-        officia, harum, earum fugiat consectetur vitae magnam. Velit,
-        blanditiis! Commodi qui dolores eaque, sapiente reprehenderit fugit
-        ipsum doloribus, voluptatibus, ullam excepturi cumque similique quasi
-        recusandae quod!
-      </p>
-      <div class="price-date-container">
-        <p id="price_el"></p>
-        <p id="date_el"></p>
-      </div>
-    </div>
+    <main id="app">
+
+      <!-- Header -->
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-icon">Q</span>
+          <span>QtechAI</span>
+        </div>
+
+        <span class="market-status">
+          <span class="status-dot"></span>
+          MARKET LIVE
+        </span>
+      </header>
+
+      <!-- Company information -->
+      <section class="company-section">
+        <div class="company-heading">
+          <div>
+            <span class="section-label">COMPANY OVERVIEW</span>
+            <h1 id="company_name_el"></h1>
+            <p id="symbol_el"></p>
+          </div>
+
+          <span class="company-badge">TECHNOLOGY</span>
+        </div>
+
+        <p class="company-description">
+          QtechAI is an innovative technology company focused on developing
+          intelligent solutions through Artificial Intelligence, machine
+          learning, and automation. We leverage emerging technologies to
+          simplify complex processes, unlock valuable insights, and empower
+          businesses to make smarter, data-driven decisions.
+        </p>
+      </section>
+
+      <!-- Stock information -->
+      <section class="stock-card">
+
+        <div class="stock-card-header">
+          <span class="section-label">CURRENT STOCK PRICE</span>
+          <span class="live-indicator">
+            <span class="status-dot"></span>
+            LIVE UPDATE
+          </span>
+        </div>
+
+        <div class="stock-price-container">
+          <p id="price_el"></p>
+        </div>
+
+        <div class="stock-divider"></div>
+
+        <div class="stock-footer">
+          <div>
+            <span class="footer-label">LAST UPDATED</span>
+            <p id="date_el"></p>
+          </div>
+
+          <span class="currency-label">USD / QTA</span>
+        </div>
+
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p>© 2026 QtechAI. Stock market simulator.</p>
+        <p>Data is randomly generated for demonstration purposes.</p>
+      </footer>
+
+    </main>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
