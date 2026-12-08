@@ -81,19 +81,6 @@ const updatePrice = () => {
   // Generate a new random price and round it to two decimal places.
   const currentPrice = Number((Math.random() * 3).toFixed(2));
 
-  // This variable will hold the appropriate indicator
-  // depending on whether the stock price increased, decreased, or stayed the same.
-  let priceStatus: string;
-
-  // Compare the new price with the previous price.
-  if (currentPrice === previousPrice) {
-    priceStatus = "🟡"; // Price remains unchanged.
-  } else if (currentPrice > previousPrice!) {
-    priceStatus = "🟢"; // Price has increased.
-  } else {
-    priceStatus = "🔴"; // Price has decreased.
-  }
-
   // Display the new price alongside its corresponding indicator.
   if (companyPrice) {
     companyPrice.textContent = `$${currentPrice.toFixed(2)}`;
